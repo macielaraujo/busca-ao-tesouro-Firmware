@@ -2,6 +2,7 @@
 
 #include "ble_beacon.h"
 #include "config.h"
+#include "indicators.h"
 #include "mqtt_manager.h"
 
 static GameStateData game = {};
@@ -73,6 +74,7 @@ static void game_handle_event(GameEvent event) {
       break;
     case EVENT_BUTTON_PRESSED:
       if (game.state != STATE_ACTIVE) {
+        if (game.state == STATE_INACTIVE) indicators_flash_button();
         Serial.printf("Button ignored in %s\n", state_name(game.state));
         break;
       }

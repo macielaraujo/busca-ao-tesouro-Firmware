@@ -18,11 +18,22 @@
 #define TREASURE_GAME_ID "game-001"
 #endif
 
+// Fiação padrão do botão em todas as pistas: D23 -> botão -> 3V3, com resistor de
+// pull-down do D23 para o GND (o pull-down interno também fica ligado).
+// ACTIVE_LOW 0: pressionar leva o GPIO a 3V3. ACTIVE_LOW 1: pressionar leva o GPIO ao GND.
+// Para uma placa montada diferente, defina TREASURE_BUTTON_PIN/TREASURE_BUTTON_ACTIVE_LOW no secrets.h.
+#ifndef TREASURE_BUTTON_PIN
+#define TREASURE_BUTTON_PIN 23
+#endif
+#ifndef TREASURE_BUTTON_ACTIVE_LOW
+#define TREASURE_BUTTON_ACTIVE_LOW 0
+#endif
+
 namespace Config {
-constexpr uint8_t BUTTON_PIN = 27;
+constexpr uint8_t BUTTON_PIN = TREASURE_BUTTON_PIN;
 constexpr uint8_t LED_PIN = 2;
 constexpr int8_t BUZZER_PIN = -1;  // Defina um GPIO válido para habilitar.
-constexpr bool BUTTON_ACTIVE_LOW = true;
+constexpr bool BUTTON_ACTIVE_LOW = TREASURE_BUTTON_ACTIVE_LOW;
 constexpr uint32_t BUTTON_DEBOUNCE_MS = 40;
 constexpr uint32_t HEARTBEAT_INTERVAL_MS = 5000;
 constexpr uint32_t WIFI_RETRY_INTERVAL_MS = 5000;

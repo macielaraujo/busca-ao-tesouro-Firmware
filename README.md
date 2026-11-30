@@ -6,7 +6,8 @@ Firmware Arduino/PlatformIO para cada checkpoint ESP32. A lógica roda em tarefa
 
 1. Copie [include/secrets.example.h](include/secrets.example.h) para `include/secrets.h`.
 2. Informe Wi-Fi, IP do broker MQTT e o `TREASURE_CHECKPOINT_ID` único de cada placa.
-3. Ajuste os pinos no [include/config.h](include/config.h) conforme sua montagem. O padrão é botão no GPIO 27 para GND e LED no GPIO 2.
+3. Fiação do botão em todas as pistas: D23 → botão → 3V3, com resistor de pull-down do D23 ao GND (ver [include/config.h](include/config.h)). LED no GPIO 2. Ao gravar outra placa, mude só o `TREASURE_CHECKPOINT_ID`. No boot, o serial mostra o pino usado e o nível lido.
+   Se a gravação falhar com `Wrong boot mode (0x13)`, segure o botão BOOT da placa enquanto aparece `Connecting....` e solte quando a gravação começar.
 4. Execute `pio run -t upload` e acompanhe com `pio device monitor`.
 
 `secrets.h` é ignorado pelo Git. Não use o mesmo checkpoint ID em duas placas.
